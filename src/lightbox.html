@@ -1,0 +1,189 @@
+<!-- bh-sc2: soundcore Space One Pro CHRISTMAS SPECIAL lightbox (bh-Sc2x, Nov 27 2026) -->
+<style>
+  .sc-lb { display: none; position: fixed; inset: 0; z-index: 9999; background: #04060a; align-items: flex-start; justify-content: center; padding: 70px 18px 18px; }
+  html.sc-lb-open .sc-lb { display: flex; }
+  .sc-lb-card { position: relative; max-width: 880px; width: 100%; max-height: 92vh; overflow-y: auto; background: var(--card, #1d2027); border: 1px solid rgba(240,246,252,.12); border-radius: 18px; box-shadow: 0 30px 90px rgba(0,0,0,.6); animation: sc-lb-in .45s cubic-bezier(.2,.9,.3,1.2); }
+  @keyframes sc-lb-in { from { transform: translateY(26px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+  .sc-lb-lights { position: fixed; top: 0; left: 0; right: 0; z-index: 10001; height: 30px; background: linear-gradient(180deg, #10261a, rgba(13,17,23,.92)); overflow: hidden; display: flex; justify-content: space-around; align-items: flex-start; box-shadow: 0 2px 12px rgba(0,0,0,.45); }
+  .sc-lb-lights::before { content: ""; position: absolute; top: 8px; left: 0; width: 100%; height: 4px; border-radius: 50%; background: #1f4030; box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+  .sc-lb-lights i { position: static; margin-top: 4px; width: 11px; height: 15px; border-radius: 50% 50% 60% 60%; list-style: none; animation: sc-lb-glow 1.6s ease-in-out infinite alternate; }
+  .sc-lb-lights i::after { content: ""; position: absolute; top: 12px; left: 4px; width: 3px; height: 7px; background: #244a35; border-radius: 2px; }
+  @keyframes sc-lb-glow { from { filter: brightness(.55); } to { filter: brightness(1.35); } }
+  .sc-lb-lights i:nth-child(6n+1) { left: 3%;  background: #ff5252; box-shadow: 0 0 12px 3px rgba(255,82,82,.65); animation-delay: 0s; }
+  .sc-lb-lights i:nth-child(6n+2) { left: 15%; background: #ffd166; box-shadow: 0 0 12px 3px rgba(255,209,102,.65); animation-delay: .2s; }
+  .sc-lb-lights i:nth-child(6n+3) { left: 27%; background: #4ade80; box-shadow: 0 0 12px 3px rgba(74,222,128,.65); animation-delay: .4s; }
+  .sc-lb-lights i:nth-child(6n+4) { left: 39%; background: #60a5fa; box-shadow: 0 0 12px 3px rgba(96,165,250,.65); animation-delay: .6s; }
+  .sc-lb-lights i:nth-child(6n+5) { left: 51%; background: #ff8fab; box-shadow: 0 0 12px 3px rgba(255,143,171,.65); animation-delay: .8s; }
+  .sc-lb-lights i:nth-child(6n+6) { left: 63%; background: #ffd166; box-shadow: 0 0 12px 3px rgba(255,209,102,.65); animation-delay: 1s; }
+  .sc-lb-lights i:nth-child(7n+7) { left: 75%; background: #4ade80; box-shadow: 0 0 12px 3px rgba(74,222,128,.65); animation-delay: 1.2s; }
+  .sc-lb-lights i:nth-child(8n+8) { left: 87%; background: #ff5252; box-shadow: 0 0 12px 3px rgba(255,82,82,.65); animation-delay: 1.4s; }
+  .sc-lb-close { position: absolute; top: 34px; right: 14px; z-index: 3; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(240,246,252,.2); background: rgba(13,17,23,.85); color: #f0f6fc; font: 700 16px/1 inherit; cursor: pointer; }
+  .sc-lb-close:hover { background: #ff5252; border-color: #ff5252; }
+  .sc-lb-inner { padding: 26px 30px 24px; }
+  .sc-lb-eyebrow { font: 700 12px/1 var(--mono, ui-monospace, Menlo, monospace); letter-spacing: .3em; text-transform: uppercase; color: #4ade80; margin: 0 0 6px; text-align: center; }
+  .sc-lb-inner h2 { font: 500 clamp(24px, 3.2vw, 34px)/1.12 var(--display, inherit); color: var(--ink, #f0f6fc); text-align: center; margin: 0 0 4px; }
+  .sc-lb-inner h2 em { font-style: normal; background: linear-gradient(90deg, #ff5252, #ffd166, #4ade80); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sc-lb-sub { text-align: center; font: 500 12px/1.4 var(--mono, ui-monospace, Menlo, monospace); color: #9da7b3; margin: 0 0 18px; letter-spacing: .08em; }
+  .sc-lb-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 22px; align-items: center; }
+  @media (max-width: 720px) { .sc-lb-grid { grid-template-columns: 1fr; } }
+  .sc-lb-visual { background: linear-gradient(160deg, #f5f7fa, #e8ecf2); border-radius: 14px; padding: 18px; position: relative; }
+  .sc-lb-visual img { width: 100%; max-width: 380px; height: auto; display: block; margin: 0 auto; border-radius: 10px; }
+  .sc-lb-tag { position: absolute; top: -6px; right: 2px; background: #ff5252; color: #fff; font: 700 12px/1 var(--mono, ui-monospace, Menlo, monospace); padding: 9px 12px; border-radius: 4px; transform: rotate(6deg); box-shadow: 0 6px 18px rgba(255,82,82,.45); }
+  .sc-lb-tag::before { content: ""; position: absolute; top: -7px; left: 50%; transform: translateX(-50%); width: 10px; height: 10px; border-radius: 50%; background: #ffd166; box-shadow: inset 0 0 0 2px rgba(0,0,0,.15); }
+  .sc-lb-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .sc-lb-badge { font: 700 10.5px/1 var(--mono, ui-monospace, Menlo, monospace); letter-spacing: .14em; text-transform: uppercase; color: var(--ink, #f0f6fc); border: 1px solid rgba(240,246,252,.18); background: rgba(240,246,252,.04); padding: 7px 11px; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; }
+  .sc-lb-badge i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; display: inline-block; box-shadow: 0 0 8px rgba(74,222,128,.8); }
+  .sc-lb-feats { margin: 0 0 16px; padding: 0; list-style: none; color: #9da7b3; font: 400 13.5px/1.6 inherit; }
+  .sc-lb-feats li { padding-left: 18px; position: relative; margin: 0 0 6px; }
+  .sc-lb-feats li::before { content: "\2744"; position: absolute; left: 0; color: #60a5fa; font-size: 11px; }
+  .sc-lb-quote { margin: 0 0 14px; padding: 10px 14px; border-left: 3px solid #ffd166; background: rgba(255,209,102,.07); border-radius: 0 8px 8px 0; font: 400 13.5px/1.55 inherit; color: #c9d1d9; }
+  .sc-lb-price { font: 400 13px/1.5 var(--mono, ui-monospace, Menlo, monospace); color: #9da7b3; margin: 0 0 14px; }
+  .sc-lb-price b { color: #4ade80; font-size: 20px; font-weight: 700; }
+  .sc-lb-price s { opacity: .55; margin-left: 6px; }
+  .sc-lb-cta { display: inline-block; background: linear-gradient(90deg, #ff5252, #ffd166); color: #16090b; font: 700 14px/1 var(--mono, ui-monospace, Menlo, monospace); letter-spacing: .08em; text-transform: uppercase; padding: 14px 22px; border-radius: 10px; text-decoration: none; box-shadow: 0 6px 24px rgba(255,82,82,.35); transition: transform .15s ease, box-shadow .15s ease; }
+  .sc-lb-cta:hover, .sc-lb-cta:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,130,82,.5); }
+  .sc-lb-sublink { display: block; margin-top: 10px; font: 400 12px/1 var(--mono, ui-monospace, Menlo, monospace); color: #6e7a87; }
+  .sc-lb-sublink a { color: #8b949e; }
+  .sc-lb-awards { margin-top: 10px; font: 500 11px/1.3 var(--mono, ui-monospace, Menlo, monospace); color: #9da7b3; letter-spacing: .06em; }
+  .sc-lb-disc { margin: 12px 0 0; font: 400 11px/1.5 var(--mono, ui-monospace, Menlo, monospace); color: #6e7a87; text-align: center; }
+  .sc-lb-banner { margin: 18px 30px 24px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(240,246,252,.08); }
+  .sc-lb-banner img { width: 100%; height: auto; display: block; }
+  @media (prefers-reduced-motion: reduce) { .sc-lb-card, .sc-lb-lights i { animation: none; } }
+</style>
+<style id="bh-sc-fit">
+  /* bh-Sc12x: entire lightbox fits one screen, no scrollbars.
+     Card = exact space between QR line (70px) and viewport bottom;
+     image flexes to the grid height (no longer square-locked). */
+  .sc-lb { align-items: stretch; padding: 70px 18px 48px; }
+  .sc-lb-card { max-height: 100%; overflow-y: auto; display: flex; flex-direction: column; scrollbar-width: thin; }
+  .sc-lb-inner { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 16px 28px 14px; }
+  .sc-lb-grid { flex: 1; min-height: 0; }
+  .sc-lb-visual { align-self: stretch; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .sc-lb-visual img { width: auto; max-width: 100%; height: 100%; max-height: 420px; object-fit: contain; margin: 0 auto; }
+  .sc-lb-badges { margin-bottom: 10px; }
+  .sc-lb-sub { margin-bottom: 12px; }
+  .sc-lb-quote { margin-bottom: 10px; }
+  .sc-lb-feats { margin-bottom: 12px; }
+  .sc-lb-feats li { margin-bottom: 4px; }
+  .sc-lb-price { margin-bottom: 10px; }
+  .sc-lb-disc { margin-top: 8px; }
+  @media (max-width: 680px) {
+    .sc-lb { align-items: center; padding: 44px 10px 48px; overflow-y: auto; }
+    .sc-lb-card { max-height: none; display: block; overflow: visible; }
+    .sc-lb-inner { display: block; padding: 20px 18px 16px; }
+    .sc-lb-visual img { width: 100%; height: auto; max-height: none; }
+  }
+</style>
+<div class="sc-lb" id="sc-lightbox" role="dialog" aria-modal="true" aria-label="Christmas Special: soundcore Space One Pro">
+  <div class="sc-lb-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="sc-lb-card">
+    <button class="sc-lb-close" id="sc-lb-close" type="button" aria-label="Close Christmas Special">&times;</button>
+    <div class="sc-lb-inner">
+      <p class="sc-lb-eyebrow">&#127876; Christmas Special &middot; Gear I Actually Use &#127876;</p>
+      <h2>Sleigh the noise: the <em>soundcore Space One Pro</em></h2>
+      <p class="sc-lb-sub">MY DAILY DRIVERS &middot; THE ONLY CANS I PACK &middot; NOW $86 OFF</p>
+      <div class="sc-lb-grid">
+        <div class="sc-lb-visual">
+          <span class="sc-lb-tag">$86 OFF</span>
+          <img src="https://cdn.shopify.com/s/files/1/0516/3761/6830/files/A3062Z11_DTC_listing_image_en_01_1600_1600_V3_3707d698-e24e-4e85-8786-302a61763c93_800x.png?v=1770177254" alt="soundcore Space One Pro wireless ANC headphones, Jet Black, WIRED Recommends 2025 and Red Dot Winner 2025" width="800" height="800" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <div class="sc-lb-badges" role="list" aria-label="Certifications">
+            <span class="sc-lb-badge" role="listitem"><i></i>Hi-Res Audio Wireless</span>
+            <span class="sc-lb-badge" role="listitem"><i></i>Hi-Res Audio</span>
+            <span class="sc-lb-badge" role="listitem"><i></i>Adaptive ANC 3.0</span>
+          </div>
+
+          <ul class="sc-lb-feats">
+            <li><strong>Adaptive ANC 3.0</strong> &mdash; 4-stage cancelling, 6 mics, real-time recalibration</li>
+            <li><strong>Hi-Res drivers</strong> &mdash; triple-composite diaphragms, distortionless detail</li>
+            <li><strong>40h with ANC / 60h off</strong> &mdash; 5-min charge = 8 hours of listening</li>
+            <li><strong>FlexiCurve&trade; fold</strong> &mdash; packs 50% smaller, 10,000-fold tested</li>
+          </ul>
+          <p class="sc-lb-price">Christmas price: <b>$113.99</b><s>$199.99</s></p>
+          <a class="sc-lb-cta" href="https://soundcore.com/referral?ic=T5ASPB8q&amp;id=7&amp;popup=referral" target="_blank" rel="sponsored noopener" data-track="sc-space-one-pro">Grab the deal &rarr;</a>
+          <span class="sc-lb-sublink">Full specs: <a href="https://www.soundcore.com/products/a3062-noise-cancelling-headphones" target="_blank" rel="sponsored noopener">soundcore.com</a></span>
+          <div class="sc-lb-awards">WIRED Recommends 2025 &middot; Red Dot Design Winner 2025</div>
+        </div>
+      </div>
+      <p class="sc-lb-disc">I give it all back: <a href="mailto:hello@bryanhamilton.info?subject=Cashback%20receipt%20-%20Space%20One%20Pro&body=Order%20number%20and%20receipt%20attached%20-%20send%20my%20commission%20back!">forward me your order receipt</a> and I'll send my entire commission to you, straight up.</p>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"soundcore Space One Pro Wireless ANC Headphones","image":["https://cdn.shopify.com/s/files/1/0516/3761/6830/files/A3062Z11_DTC_listing_image_en_01_1600_1600_V3_3707d698-e24e-4e85-8786-302a61763c93_3840x.png?v=1770177254"],"brand":{"@type":"Brand","name":"Anker soundcore"},"category":"Wireless Over-Ear Headphones","offers":{"@type":"Offer","price":"113.99","priceCurrency":"USD","priceValidUntil":"2026-12-01","url":"https://soundcore.com/referral?ic=T5ASPB8q&id=7&popup=referral","availability":"https://schema.org/InStock"},"url":"https://www.soundcore.com/products/a3062-noise-cancelling-headphones"}</script>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var lb = document.getElementById('sc-lightbox');
+  if (!lb || lb.dataset.bound) return;
+  lb.dataset.bound = '1';
+  var open = function () {
+    var d = new Date();
+    var on = d.getFullYear() === 2026 && (d.getMonth() === 10 || (d.getMonth() === 11 && d.getDate() <= 24));
+    if (!on) return;
+    document.documentElement.classList.add('sc-lb-open');
+  };
+  var close = function () {
+    document.documentElement.classList.remove('sc-lb-open');
+  };
+  var btn = document.getElementById('sc-lb-close');
+  if (btn) btn.addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.documentElement.classList.contains('sc-lb-open')) close(); });
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function () { setTimeout(open, 1400); }); } else { setTimeout(open, 1400); }
+})();
+</script>
+
+<style id="bh-sc-lights2">
+  /* bh-Sc18x: string of multicolor bulbs HANGING from the inside top edge of the
+     offer card (sagging wire, varied drops), blinking; card scrollbar hidden. */
+  .sc-lb-lights { display: none !important; }
+  .sc-lb-card { position: relative; scrollbar-width: none; -ms-overflow-style: none; }
+  .sc-lb-card::-webkit-scrollbar { display: none; }
+  .sc-bulbs { position: absolute; left: 0; right: 0; top: 0; height: 0; pointer-events: none; z-index: 3; }
+  .sc-bulbs i { position: absolute; top: 0; width: 1px; height: 14px; background: #39463c; }
+  .sc-bulbs i::after { content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+    width: 10px; height: 10px; border-radius: 50%; background: currentColor;
+    box-shadow: 0 0 9px 3px currentColor, 0 0 22px 6px rgba(255,255,255,.12);
+    animation: scblink 1.5s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  @keyframes scblink { 0%, 100% { opacity: 1; filter: brightness(1.35); } 50% { opacity: .18; filter: brightness(.55); } }
+  @media (prefers-reduced-motion: reduce) { .sc-bulbs i::after { animation: none; } }
+</style>
+<script>
+(function () {
+  'use strict';
+  var card = document.querySelector('.sc-lb-card');
+  if (!card) return;
+  var host = document.createElement('div');
+  host.className = 'sc-bulbs';
+  card.appendChild(host);
+  var COLORS = ['#ff4040', '#ffd23b', '#39e66f', '#3bb0ff', '#c24bff'];
+  var built = false;
+  function build() {
+    var w = card.offsetWidth;
+    if (!w) return;
+    host.innerHTML = '';
+    var step = 26, n = 0;
+    for (var x = step; x < w; x += step) {
+      var p = x / w;
+      var drop = 10 + 30 * Math.sin(Math.PI * p) + ((n % 3) * 3);
+      var b = document.createElement('i');
+      b.style.left = x + 'px';
+      b.style.height = drop + 'px';
+      b.style.color = COLORS[n % COLORS.length];
+      b.style.setProperty('--d', ((n % 9) * 0.17) + 's');
+      host.appendChild(b);
+      n++;
+    }
+    built = true;
+  }
+  function tryBuild() { if (!built) build(); }
+  setTimeout(tryBuild, 1600);
+  setTimeout(tryBuild, 3200);
+  if (window.MutationObserver) {
+    new MutationObserver(tryBuild).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  }
+  var t;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(build, 150); });
+})();
+</script>
