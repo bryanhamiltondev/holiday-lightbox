@@ -22,14 +22,17 @@ The deal is the honesty, not the price. That framing lives in a plain
   December 24, 2026 in the shipped config), then goes dark on its own. No
   takedown deploy needed (though one exists anyway, because takedowns are fun).
 - **Delays itself** - opens 1.4s after load, not on first paint, so it never
-  fights the LCP.
+  fights the LCP. The product image is preloaded with `fetchpriority="high"`,
+  so the delayed open never turns the image into a slow LCP either.
 - **Three ways out** - close button, backdrop click, Escape key.
 - **Accessible shell** - `role="dialog"`, `aria-modal`, labelled, and
   `prefers-reduced-motion` disables every animation (card entry, light glow,
   bulb blink).
 - **Hanging string lights, built in JS** - a sagging multicolor bulb string
   along the card's top edge, drop heights on a sine curve, re-spaced on
-  resize.
+  resize. Each bulb picks one of three irregular flicker patterns at a random
+  1.1-3.3s duration with a negative random delay, so the string reads like
+  real christmas lights instead of a metronome.
 - **JSON-LD `Product`** - name, brand, price, availability and the offer URL
   are machine-readable from day one.
 - **Zero dependencies** - inline `<style>`, inline `<script>`, no framework,
@@ -63,7 +66,8 @@ check to test).
 
 Extracted from production on bryanhamilton.info, November 2026 (three style
 blocks, the dialog markup, the open/close script and the hanging-bulbs script;
-whitespace normalized). Deployed by one human with self-deleting PHP patch
+whitespace normalized; re-synced from production November 28, 2026 for the
+LCP preload and the randomized bulb flicker). Deployed by one human with self-deleting PHP patch
 workers - see [deploy-log](https://github.com/bryanhamiltondev/deploy-log) for
 the receipt per change.
 
